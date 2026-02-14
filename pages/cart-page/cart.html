@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./images/icon-192.png" type="image/png">
+    <title>Checkout | QuickEats</title>
+    <link rel="stylesheet" href="/index.css">
+    <script src="../../config.js" defer></script>
+    <script src="../../pages/cart-page/cart.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container nav-row">
+            <h1><img src="/images/Green and Blue Neutral Natural Landscape Photo Collage.png" class="logoimg "
+                    alt="logo image"> QuickEats</h1>
+
+            <nav>
+                <a href="../../index.html" class="nav-link">
+                    Menu <span id="nav-cart-count"></span>
+
+                </a>
+            </nav>
+
+
+        </div>
+
+        <p>Complete your order below</p>
+
+    </header>
+
+    <!-- IMAGE -->
+    <section class="image-panel">
+        <!-- <img src="./images/menue.png" class="food-img" alt="Food Image"> -->
+    </section>
+
+
+    <main class="container">
+
+        <form action="https://formspree.io/f/mbdajaqd" id="form" method="POST">
+            <h3>Delivery Address</h3>
+
+            <label for="address">Street Address</label>
+            <input type="text" id="address" name="address" autocomplete="shipping street-address">
+            <p class="err-message">This field is required</p>
+
+
+            <label for="city">City</label>
+            <input type="text" id="city" name="city" autocomplete="shipping address-level2">
+            <p class="err-message">This field is required</p>
+
+            <label for="zip">Postcode / ZIP</label>
+            <input type="text" id="zip" name="zip" autocomplete="shipping postal-code">
+            <p class="err-message">This field is required</p>
+
+            <button type="button" class="deliveryAdd">Save Delivery Address</button>
+
+            <section class="status">
+                <h2>Order Status</h2>
+
+                <div class="status-box">
+                    <div id="cart-container">
+                        <div class="cart-item">
+                            <span id="display-food-name">food</span>
+                            <div class="qty-controls">
+                                <button type="button" id="minusBtn">-</button>
+                                <span id="itemCount">0</span>
+                                <button type="button" id="plusBtn">+</button>
+                                <span id="display-price"></span>
+                            </div>
+
+                        </div>
+
+                        <p class="error-message">place an order to continue</p>
+
+                        <div class="total-display">Total: <span id="total-price">0</span></div>
+
+                        <p id="orderStatus">🟡 Waiting for order</p>
+
+                    </div>
+                    <button type="button" class="nxt-btn">→</button>
+
+                    <div id="paymentArea" class="acct">
+                        <h3> Payment 💳</h3>
+                        <p>Please transfer <strong id="pay-amount"></strong> to:</p>
+                        <p><strong>Bank:</strong> Zenith Bank<br><strong>Acc No:</strong> 1234567890</p>
+                        <p id="paymentStatus">Waiting for payment verification...</p>
+                    </div>
+
+                </div>
+
+                <button type="submit" id="confirmOrderBtn">Confirm Order</button>
+            </section>
+            <!-- <div id="react-cart-root"></div> -->
+            <input type="hidden" name="Cart_Details" id="cart-details-input" value="QE-1024">
+        </form>
+
+    </main>
+
+
+    <div id="successOverlay" class="overlay">
+        <div class="success-card">
+            <h2>🎉 Order Successful!</h2>
+            <p>Your meal is being prepared and will be delivered shortly.</p>
+            <button id="closeSuccess">Great, thanks!</button>
+        </div>
+    </div>
+
+
+</body>
+
+</html>

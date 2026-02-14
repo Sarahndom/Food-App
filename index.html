@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="./images/icon-192.png" type="image/png">
+    <title>Food Delivery App</title>
+    <link rel="stylesheet" href="./index.css">
+    <script src="index.js" defer></script>
+    <script src="config.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+
+        <div id="toast" class="toast"></div>
+
+        <div class="container nav-row">
+
+            <h1><img src="./images/Green and Blue Neutral Natural Landscape Photo Collage.png" class="logoimg"
+                    alt="logo image"> QuickEats</h1>
+
+
+            <nav>
+                <a href="pages/cart-page/cart.html" class="nav-link">
+                    🛒 Cart <span id="nav-cart-count"></span>
+                </a>
+            </nav>
+
+        </div>
+        <p>Fast. Fresh. Delivered.</p>
+
+    </header>
+
+    <!-- IMAGE -->
+    <section class="image-panel">
+        <!-- <img src="./images/menue.png" class="food-img" alt="Food Image"> -->
+    </section>
+
+    <!-- Main App -->
+    <main class="container">
+
+        <!-- Menu Section -->
+        <section class="menu">
+            <h2>🍽️ Our Menu</h2>
+
+
+            <div class="menu-grid">
+
+                <div class="card">
+                    <h3>Chicken</h3>
+                    <p>₦3500</p>
+
+                    <div class="action-container">
+                        <button class="card-button order-init-btn">Order</button>
+
+                        <div class="quantity-controls hide">
+                            <button class="orderMBtn">-</button>
+                            <div class="qty-display">QTY: 0</div>
+                            <button class="orderPBtn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="card">
+                    <h3>Cheese Pizza</h3>
+                    <p>3500</p>
+
+                    <div class="action-container">
+                        <button class="card-button order-init-btn">Order</button>
+
+                        <div class="quantity-controls hide">
+                            <button class="orderMBtn">-</button>
+                            <div class="qty-display">QTY: 0</div>
+                            <button class="orderPBtn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Burger & Fries</h3>
+                    <p>2800</p>
+
+                    <div class="action-container">
+                        <button class="card-button order-init-btn">Order</button>
+
+                        <div class="quantity-controls hide">
+                            <button class="orderMBtn">-</button>
+                            <div class="qty-display">QTY: 0</div>
+                            <button class="orderPBtn">+</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="card">
+                    <h3>Jollof Rice</h3>
+                    <p>3000</p>
+                    <div class="action-container">
+                        <button class="card-button order-init-btn">Order</button>
+
+                        <div class="quantity-controls hide">
+                            <button class="orderMBtn">-</button>
+                            <div class="qty-display">QTY: 0</div>
+                            <button class="orderPBtn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Chicken Shawarma</h3>
+                    <p>2500</p>
+                    <div class="action-container">
+                        <button class="card-button order-init-btn">Order</button>
+
+                        <div class="quantity-controls hide">
+                            <button class="orderMBtn">-</button>
+                            <div class="qty-display">QTY: 0</div>
+                            <button class="orderPBtn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Soup and Eba</h3>
+                    <p>4500</p>
+                    <div class="action-container">
+                        <button class="card-button order-init-btn">Order</button>
+
+                        <div class="quantity-controls hide">
+                            <button class="orderMBtn">-</button>
+                            <div class="qty-display">QTY: 0</div>
+                            <button class="orderPBtn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Fried Rice</h3>
+                    <p>5500</p>
+                    <div class="action-container">
+                        <button class="card-button order-init-btn">Order</button>
+
+                        <div class="quantity-controls hide">
+                            <button class="orderMBtn">-</button>
+                            <div class="qty-display">QTY: 0</div>
+                            <button class="orderPBtn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Pepper Meat</h3>
+                    <p>1500</p>
+                    <div class="action-container">
+                        <button class="card-button order-init-btn">Order</button>
+
+                        <div class="quantity-controls hide">
+                            <button class="orderMBtn">-</button>
+                            <div class="qty-display">QTY: 0</div>
+                            <button class="orderPBtn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Pepper Soup</h3>
+                    <p>5000</p>
+                    <div class="action-container">
+                        <button class="card-button order-init-btn">Order</button>
+
+                        <div class="quantity-controls hide">
+                            <button class="orderMBtn">-</button>
+                            <div class="qty-display">QTY: 0</div>
+                            <button class="orderPBtn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="card">
+                    <h3>Fried Rice</h3>
+                    <p>5500</p>
+                    <div class="action-container">
+                        <button class="card-button order-init-btn">Order</button>
+
+                        <div class="quantity-controls hide">
+                            <button class="orderMBtn">-</button>
+                            <div class="qty-display">QTY: 0</div>
+                            <button class="orderPBtn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Pepper Meat</h3>
+                    <p>2000</p>
+                    <div class="action-container">
+                        <button class="card-button order-init-btn">Order</button>
+
+                        <div class="quantity-controls hide">
+                            <button class="orderMBtn">-</button>
+                            <div class="qty-display">QTY: 0</div>
+                            <button class="orderPBtn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Yam & Sauce</h3>
+                    <p>3000</p>
+                    <div class="action-container">
+                        <button class="card-button order-init-btn">Order</button>
+
+                        <div class="quantity-controls hide">
+                            <button class="orderMBtn">-</button>
+                            <div class="qty-display">QTY: 0</div>
+                            <button class="orderPBtn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="card">
+                    <h3>Spaghetti</h3>
+                    <p>1500</p>
+                    <div class="action-container">
+                        <button class="card-button order-init-btn">Order</button>
+
+                        <div class="quantity-controls hide">
+                            <button class="orderMBtn">-</button>
+                            <div class="qty-display">QTY: 0</div>
+                            <button class="orderPBtn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Fried Plantain</h3>
+                    <p>700</p>
+                    <div class="action-container">
+                        <button class="card-button order-init-btn">Order</button>
+
+                        <div class="quantity-controls hide">
+                            <button class="orderMBtn">-</button>
+                            <div class="qty-display">QTY: 0</div>
+                            <button class="orderPBtn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🥤 Soft Drink</h3>
+                    <p>550</p>
+                    <div class="action-container">
+                        <button class="card-button order-init-btn">Order</button>
+
+                        <div class="quantity-controls hide">
+                            <button class="orderMBtn">-</button>
+                            <div class="qty-display">QTY: 0</div>
+                            <button class="orderPBtn">+</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <h4>For more enqueries contact: <br> <strong>sndom56@gmail.com / +234 807 758 1640 </strong></h4>
+
+        <p>© 2026 QuickEats. All rights reserved.</p>
+
+    </footer>
+
+</body>
+
+</html>
