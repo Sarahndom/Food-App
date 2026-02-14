@@ -142,7 +142,21 @@ function validateAll() {
 deliveryAddress.addEventListener('click', function (e) {
     e.preventDefault();
     validateAll();
+
+    // to save the user address
+    const addressData = {
+        address: document.getElementById('address').value,
+        city: document.getElementById('city').value,
+        zip: document.getElementById('zip').value
+    }
+    localStorage.setItem("savedAddress", JSON.stringify(addressData));
+    // alert("Address saved successfully");
+
 });
+
+
+
+
 
 
 // ===== FORM SUBMIT =====
